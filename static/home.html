@@ -29,9 +29,10 @@
   body { background: var(--warm-bg); color: var(--warm-sepia); font-family: 'Inter', sans-serif; min-height: 100vh; }
 
   /* ── Sidebar ── */
-  .sidebar { width: 210px; min-height: 100vh; background: var(--warm-card); border-right: 1px solid var(--warm-border); display: flex; flex-direction: column; padding: 28px 16px; position: fixed; top: 0; left: 0; }
+  .sidebar { width: 210px; min-height: 100vh; background: var(--warm-card); border-right: 1px solid var(--warm-border); display: flex; flex-direction: column; padding: 28px 16px; position: fixed; top: 0; left: 0; overflow-y: auto; }
   .sidebar-logo { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--warm-sepia); margin-bottom: 3px; }
   .sidebar-version { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--warm-faint); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; }
+
   .role-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; font-weight: 600; }
   .role-badge.admin    { background: #fde5cc; color: #7a3a10; }
   .role-badge.survivor { background: #dff0d0; color: #2e5010; }
@@ -41,21 +42,9 @@
   .role-badge.survivor .role-dot { background: var(--warm-green); }
   .role-badge.trader   .role-dot { background: var(--warm-yellow); }
 
-  /* micro:bit status pill in sidebar */
-  .mb-pill {
-    display: flex; align-items: center; gap: 7px;
-    padding: 7px 10px; border-radius: 10px;
-    background: var(--warm-faint2);
-    margin-bottom: 18px; cursor: pointer;
-    border: 1px solid transparent;
-    transition: border-color 0.2s;
-  }
+  .mb-pill { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 10px; background: var(--warm-faint2); margin-bottom: 18px; cursor: pointer; border: 1px solid transparent; transition: border-color 0.2s; }
   .mb-pill:hover { border-color: var(--warm-border2); }
-  .mb-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--warm-faint); flex-shrink: 0;
-    transition: background 0.3s;
-  }
+  .mb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warm-faint); flex-shrink: 0; transition: background 0.3s; }
   .mb-dot.connected    { background: var(--warm-green); box-shadow: 0 0 0 2px #dff0d0; }
   .mb-dot.disconnected { background: var(--warm-faint); }
   .mb-dot.connecting   { background: var(--warm-yellow); animation: mbPulse 1s infinite; }
@@ -86,16 +75,8 @@
   .logout-btn { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--warm-muted); cursor: pointer; background: none; border: 1px solid var(--warm-border2); border-radius: 20px; padding: 6px 14px; transition: all 0.2s; }
   .logout-btn:hover { border-color: var(--warm-amber); color: var(--warm-sepia); }
 
-  /* ── micro:bit panel (banner) ── */
-  .mb-banner {
-    background: var(--warm-card);
-    border: 1px solid var(--warm-border);
-    border-radius: 16px;
-    padding: 16px 20px;
-    margin-bottom: 24px;
-    display: flex; align-items: center; gap: 16px;
-    flex-wrap: wrap;
-  }
+  /* ── micro:bit banner ── */
+  .mb-banner { background: var(--warm-card); border: 1px solid var(--warm-border); border-radius: 16px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .mb-banner-status { display: flex; align-items: center; gap: 8px; }
   .mb-banner-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm-faint); transition: background 0.3s; flex-shrink: 0; }
   .mb-banner-dot.connected    { background: var(--warm-green); box-shadow: 0 0 0 2px #dff0d0; }
@@ -103,20 +84,9 @@
   .mb-banner-dot.connecting   { background: var(--warm-yellow); animation: mbPulse 1s infinite; }
   .mb-banner-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--warm-muted); }
   .mb-banner-text { font-size: 12px; color: var(--warm-sepia); font-weight: 500; flex: 1; }
-  .mb-connect-btn {
-    font-family: 'JetBrains Mono', monospace; font-size: 9px;
-    text-transform: uppercase; letter-spacing: 0.12em;
-    border: 1px solid var(--warm-border2); border-radius: 20px;
-    padding: 5px 14px; cursor: pointer; background: none;
-    color: var(--warm-muted); transition: all 0.2s;
-  }
+  .mb-connect-btn { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--warm-border2); border-radius: 20px; padding: 5px 14px; cursor: pointer; background: none; color: var(--warm-muted); transition: all 0.2s; }
   .mb-connect-btn:hover { border-color: var(--warm-amber); color: var(--warm-sepia); }
-  .mb-log {
-    width: 100%; margin-top: 8px; max-height: 0; overflow: hidden;
-    transition: max-height 0.3s ease;
-    font-family: 'JetBrains Mono', monospace; font-size: 10px;
-    color: var(--warm-muted); line-height: 1.8;
-  }
+  .mb-log { width: 100%; margin-top: 8px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--warm-muted); line-height: 1.8; }
   .mb-log.open { max-height: 120px; overflow-y: auto; }
 
   /* ── Stats ── */
@@ -127,9 +97,11 @@
   .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 8px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--warm-muted); margin-bottom: 10px; }
   .stat-value { font-size: 26px; font-weight: 600; color: var(--warm-sepia); letter-spacing: -0.02em; }
   .stat-delta { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--warm-faint); margin-top: 5px; }
-  .stat-delta.up { color: var(--warm-green); } .stat-delta.down { color: var(--warm-red); } .stat-delta.warn { color: var(--warm-yellow); }
+  .stat-delta.up   { color: var(--warm-green); }
+  .stat-delta.down { color: var(--warm-red); }
+  .stat-delta.warn { color: var(--warm-yellow); }
 
-  /* ── Content ── */
+  /* ── Content grid ── */
   .content-grid { display: grid; grid-template-columns: 1fr 320px; gap: 18px; }
   .card { background: var(--warm-card); border: 1px solid var(--warm-border); border-radius: 18px; padding: 22px; }
   .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
@@ -153,27 +125,12 @@
   .tag.warn   { background: #fdf0cc; color: #7a5810; }
   .tag.off    { background: #f0e8dc; color: #9a7a5a; }
 
-  /* Trade action button in table */
-  .trade-btn {
-    font-family: 'JetBrains Mono', monospace; font-size: 8px;
-    text-transform: uppercase; letter-spacing: 0.1em;
-    border: 1px solid var(--warm-border2); border-radius: 20px;
-    padding: 3px 10px; cursor: pointer; background: none;
-    color: var(--warm-amber2); transition: all 0.15s;
-  }
+  .trade-btn { font-family: 'JetBrains Mono', monospace; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid var(--warm-border2); border-radius: 20px; padding: 3px 10px; cursor: pointer; background: none; color: var(--warm-amber2); transition: all 0.15s; }
   .trade-btn:hover { background: var(--warm-sepia); color: var(--warm-surface); border-color: var(--warm-sepia); }
   .trade-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* ── Incoming trade toast ── */
-  .trade-toast {
-    position: fixed; bottom: 28px; right: 28px;
-    background: var(--warm-card); border: 1px solid var(--warm-amber);
-    border-radius: 16px; padding: 18px 22px;
-    box-shadow: 0 8px 30px -8px rgba(120,70,20,0.2);
-    max-width: 340px; z-index: 100;
-    transform: translateY(120%); opacity: 0;
-    transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
-  }
+  /* ── Trade toast ── */
+  .trade-toast { position: fixed; bottom: 28px; right: 28px; background: var(--warm-card); border: 1px solid var(--warm-amber); border-radius: 16px; padding: 18px 22px; box-shadow: 0 8px 30px -8px rgba(120,70,20,0.2); max-width: 340px; z-index: 100; transform: translateY(120%); opacity: 0; transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
   .trade-toast.show { transform: translateY(0); opacity: 1; }
   .toast-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
   .toast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm-amber); animation: mbPulse 1s infinite; }
@@ -181,11 +138,7 @@
   .toast-body { font-size: 12px; color: var(--warm-muted); line-height: 1.5; margin-bottom: 14px; }
   .toast-body strong { color: var(--warm-sepia); }
   .toast-actions { display: flex; gap: 8px; }
-  .toast-btn {
-    flex: 1; padding: 8px; border-radius: 10px; font-family: 'JetBrains Mono', monospace;
-    font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em;
-    cursor: pointer; border: none; font-weight: 600; transition: all 0.15s;
-  }
+  .toast-btn { flex: 1; padding: 8px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; border: none; font-weight: 600; transition: all 0.15s; }
   .toast-btn.accept { background: var(--warm-sepia); color: var(--warm-surface); }
   .toast-btn.accept:hover { background: var(--warm-amber2); }
   .toast-btn.reject { background: var(--warm-faint2); color: var(--warm-muted); }
@@ -203,27 +156,23 @@
   .activity-text { font-size: 11px; color: var(--warm-muted); line-height: 1.5; flex: 1; }
   .activity-time { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--warm-faint); flex-shrink: 0; }
 
-  /* Animations */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .fade-up { animation: fadeUp 0.45s ease both; }
-  .d1{animation-delay:.04s}.d2{animation-delay:.08s}.d3{animation-delay:.12s}
-  .d4{animation-delay:.16s}.d5{animation-delay:.20s}.d6{animation-delay:.24s}
+  .d1{animation-delay:.04s} .d2{animation-delay:.08s} .d3{animation-delay:.12s}
+  .d4{animation-delay:.16s} .d5{animation-delay:.20s} .d6{animation-delay:.24s}
 </style>
 </head>
 <body>
 
-<!-- ── SIDEBAR ── -->
+<!-- SIDEBAR -->
 <aside class="sidebar">
   <div class="sidebar-logo">Trueque Ap.</div>
   <div class="sidebar-version">Sistema v2.0</div>
   <div id="role-badge-container"></div>
 
-  <!-- micro:bit pill in sidebar -->
   <div class="mb-pill" onclick="toggleMbLog()">
     <div class="mb-dot disconnected" id="mb-dot-side"></div>
-    <div>
-      <div class="mb-label">micro:bit</div>
-    </div>
+    <div class="mb-label">micro:bit</div>
   </div>
 
   <div class="led-strip" id="led-strip">
@@ -252,7 +201,7 @@
   </div>
 </aside>
 
-<!-- ── MAIN ── -->
+<!-- MAIN -->
 <main class="main-content">
 
   <div class="topbar fade-up">
@@ -269,18 +218,13 @@
       <div class="mb-banner-dot disconnected" id="mb-dot-banner"></div>
       <div class="mb-banner-label" id="mb-status-label">Desconectada</div>
     </div>
-    <div class="mb-banner-text" id="mb-banner-text">
-      Inicia el bridge para conectar tu micro:bit:
-      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warm-amber2)">python bridge.py</span>
-    </div>
+    <div class="mb-banner-text" id="mb-banner-text">Conectando al bridge…</div>
     <button class="mb-connect-btn" id="mb-connect-btn" onclick="connectWS()">Conectar</button>
     <div class="mb-log" id="mb-log"></div>
   </div>
 
-  <!-- Stats -->
   <div class="stats-grid" id="stats-grid"></div>
 
-  <!-- Content -->
   <div class="content-grid">
     <div class="card fade-up d5">
       <div class="card-header">
@@ -300,7 +244,7 @@
 
 </main>
 
-<!-- ── INCOMING TRADE TOAST ── -->
+<!-- TRADE TOAST -->
 <div class="trade-toast" id="trade-toast">
   <div class="toast-header">
     <div class="toast-dot"></div>
@@ -315,18 +259,13 @@
 </div>
 
 <script>
-/* ══════════════════════════════════════════
-   AUTH GUARD
-══════════════════════════════════════════ */
+/* ── Auth guard ── */
 const storedUser = sessionStorage.getItem('ta_user');
 if (!storedUser) window.location.href = 'login.html';
-
 const ROLES = { admin: 'admin', survivor: 'survivor', trader: 'trader' };
 const role  = ROLES[storedUser] || 'survivor';
 
-/* ══════════════════════════════════════════
-   ROLE CONFIG
-══════════════════════════════════════════ */
+/* ── Role data ── */
 const roleConfig = {
   admin: {
     badge: { label: 'Admin', cls: 'admin' },
@@ -334,23 +273,23 @@ const roleConfig = {
     nav: {
       main: [{ icon: '◈', label: 'Usuarios' }, { icon: '▦', label: 'Registros del Sistema' }],
       sectionLabel: 'Control',
-      sec:  [{ icon: '⚠', label: 'Alertas Activas' }, { icon: '◉', label: 'Estado de Zonas' }]
+      sec: [{ icon: '⚠', label: 'Alertas Activas' }, { icon: '◉', label: 'Estado de Zonas' }]
     },
     stats: [
-      { label: 'Usuarios Registrados', value: '63',  delta: '↑ 4 nuevos hoy',    cls: 'up',   accent: 'var(--warm-amber)' },
-      { label: 'Trueques Totales',     value: '341', delta: '↑ 18 esta semana',  cls: 'up',   accent: 'var(--warm-terra)' },
-      { label: 'Zonas Activas',        value: '9',   delta: '— sin cambios',     cls: '',     accent: 'var(--warm-muted)' },
-      { label: 'Alertas Críticas',     value: '2',   delta: '↑ zona norte',      cls: 'down', accent: 'var(--warm-red)'   },
+      { label: 'Usuarios Registrados', value: '63',  delta: '↑ 4 nuevos hoy',   cls: 'up',   accent: 'var(--warm-amber)' },
+      { label: 'Trueques Totales',     value: '341', delta: '↑ 18 esta semana', cls: 'up',   accent: 'var(--warm-terra)' },
+      { label: 'Zonas Activas',        value: '9',   delta: '— sin cambios',    cls: '',     accent: 'var(--warm-muted)' },
+      { label: 'Alertas Críticas',     value: '2',   delta: '↑ zona norte',     cls: 'down', accent: 'var(--warm-red)'   },
     ],
     tableTitle: 'Gestión de Usuarios', tableBadge: 'Todos los roles',
     tableHeaders: ['Usuario', 'Rol', 'Trueques', 'Zona', 'Estado'],
     tableRows: [
-      ['survivor_7', '<span class="tag low">Survivor</span>', '14', 'Zona Sur',    '<span class="tag ok">Activo</span>'],
-      ['trader_x',   '<span class="tag med">Trader</span>',   '31', 'Zona Este',   '<span class="tag ok">Activo</span>'],
-      ['ghost_22',   '<span class="tag low">Survivor</span>', '8',  'Zona Norte',  '<span class="tag warn">Inactivo</span>'],
-      ['nomad_44',   '<span class="tag low">Survivor</span>', '3',  'Zona Sur',    '<span class="tag ok">Activo</span>'],
-      ['medic_01',   '<span class="tag med">Trader</span>',   '22', 'Base Central','<span class="tag ok">Activo</span>'],
-      ['farmer_9',   '<span class="tag low">Survivor</span>', '11', 'Zona Oeste',  '<span class="tag danger">Bloqueado</span>'],
+      ['survivor_7', '<span class="tag low">Survivor</span>', '14', 'Zona Sur',     '<span class="tag ok">Activo</span>'],
+      ['trader_x',   '<span class="tag med">Trader</span>',   '31', 'Zona Este',    '<span class="tag ok">Activo</span>'],
+      ['ghost_22',   '<span class="tag low">Survivor</span>', '8',  'Zona Norte',   '<span class="tag warn">Inactivo</span>'],
+      ['nomad_44',   '<span class="tag low">Survivor</span>', '3',  'Zona Sur',     '<span class="tag ok">Activo</span>'],
+      ['medic_01',   '<span class="tag med">Trader</span>',   '22', 'Base Central', '<span class="tag ok">Activo</span>'],
+      ['farmer_9',   '<span class="tag low">Survivor</span>', '11', 'Zona Oeste',   '<span class="tag danger">Bloqueado</span>'],
     ],
     showTradeBtn: false,
     feedTitle: 'Log del Sistema',
@@ -366,7 +305,7 @@ const roleConfig = {
       { color: 'yellow', text: 'Zona Oeste: reporte de actividad pendiente' },
       { color: 'red',    text: 'Intento de acceso fallido — usuario desconocido' },
     ],
-    ledCycle: ['on-amber','on-terra',''],
+    ledCycle: ['on-amber', 'on-terra', ''],
   },
 
   survivor: {
@@ -375,7 +314,7 @@ const roleConfig = {
     nav: {
       main: [{ icon: '◉', label: 'Mi Zona' }, { icon: '⚠', label: 'Alertas de Zona' }],
       sectionLabel: 'Recursos',
-      sec:  [{ icon: '◫', label: 'Mi Inventario' }, { icon: '⇄', label: 'Trueques Cercanos' }]
+      sec: [{ icon: '◫', label: 'Mi Inventario' }, { icon: '⇄', label: 'Trueques Cercanos' }]
     },
     stats: [
       { label: 'Recursos Disponibles', value: '12', delta: '↓ 3 consumidos hoy',  cls: 'down', accent: 'var(--warm-terra)'  },
@@ -396,7 +335,7 @@ const roleConfig = {
     showTradeBtn: true,
     feedTitle: 'Alertas de Zona',
     feedItems: [
-      { color: 'red',    text: 'Zona Norte: movimiento hostil detectado — evitar ruta 7' },
+      { color: 'red',    text: 'Zona Norte: movimiento hostil — evitar ruta 7' },
       { color: 'yellow', text: 'Suministros de agua en zona sur al 30%' },
       { color: 'green',  text: 'Trueque #041 completado — agua recibida' },
       { color: 'yellow', text: 'Tormenta prevista — zona este' },
@@ -404,10 +343,10 @@ const roleConfig = {
     ],
     liveFeed: [
       { color: 'red',    text: 'Alerta: actividad en perímetro norte' },
-      { color: 'green',  text: 'Trueque cercano disponible: combustible por raciones' },
+      { color: 'green',  text: 'Trueque cercano: combustible por raciones' },
       { color: 'yellow', text: 'Reserva de agua: estimado 2 días' },
     ],
-    ledCycle: ['on-green','on-amber',''],
+    ledCycle: ['on-green', 'on-amber', ''],
   },
 
   trader: {
@@ -416,7 +355,7 @@ const roleConfig = {
     nav: {
       main: [{ icon: '⇄', label: 'Mis Trueques' }, { icon: '◈', label: 'Publicar Oferta' }],
       sectionLabel: 'Mercado',
-      sec:  [{ icon: '▦', label: 'Historial' }, { icon: '◎', label: 'Compradores' }]
+      sec: [{ icon: '▦', label: 'Historial' }, { icon: '◎', label: 'Compradores' }]
     },
     stats: [
       { label: 'Trueques Activos',  value: '8',   delta: '↑ 2 nuevos hoy',    cls: 'up', accent: 'var(--warm-amber)'  },
@@ -448,13 +387,11 @@ const roleConfig = {
       { color: 'yellow', text: 'Precio estimado de raciones al alza' },
       { color: 'green',  text: 'farmer_9 busca herramientas — posible match' },
     ],
-    ledCycle: ['on-amber','on-amber','on-terra'],
+    ledCycle: ['on-amber', 'on-amber', 'on-terra'],
   },
 };
 
-/* ══════════════════════════════════════════
-   RENDER ROLE UI
-══════════════════════════════════════════ */
+/* ── Render UI ── */
 const cfg = roleConfig[role];
 
 document.getElementById('user-display').textContent = storedUser;
@@ -462,8 +399,8 @@ document.getElementById('user-avatar').textContent  = storedUser.charAt(0).toUpp
 document.getElementById('role-badge-container').innerHTML =
   `<div class="role-badge ${cfg.badge.cls}"><span class="role-dot"></span>${cfg.badge.label}</div>`;
 document.getElementById('page-title').textContent = cfg.pageTitle;
-document.getElementById('date-display').textContent = new Date().toLocaleDateString('es-CO',{
-  weekday:'long', year:'numeric', month:'long', day:'numeric'
+document.getElementById('date-display').textContent = new Date().toLocaleDateString('es-CO', {
+  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
 });
 
 cfg.nav.main.forEach((item, i) => {
@@ -498,17 +435,12 @@ cfg.tableRows.forEach((row, ri) => {
       tableHTML += `<td><span class="item-name">${cell}</span></td>`;
     } else if (isLast && cfg.showTradeBtn) {
       const tradeId = `trade-${ri}`;
-      const offer   = row[0];
-      const want    = row[1] || '';
-      if (role === 'trader') {
-        tableHTML += `<td><button class="trade-btn" id="btn-${tradeId}"
-          onclick="sendTradeByRadio('${tradeId}','${offer}','${want}')">
-          Enviar ↗</button></td>`;
-      } else {
-        tableHTML += `<td><button class="trade-btn" id="btn-${tradeId}"
-          onclick="proposeTradeByRadio('${tradeId}','${offer}','${want}')">
-          Ofrecer ↗</button></td>`;
-      }
+      const offer   = row[0].replace(/'/g, "\\'");
+      const want    = (row[1] || '').replace(/'/g, "\\'");
+      const fn      = role === 'trader' ? 'sendTradeByRadio' : 'proposeTradeByRadio';
+      const label   = role === 'trader' ? 'Enviar ↗' : 'Ofrecer ↗';
+      tableHTML += `<td><button class="trade-btn" id="btn-${tradeId}"
+        onclick="${fn}('${tradeId}','${offer}','${want}')">${label}</button></td>`;
     } else {
       tableHTML += `<td>${cell}</td>`;
     }
@@ -529,19 +461,11 @@ cfg.feedItems.forEach(item => {
   </div>`;
 });
 
-// Live feed
+// Live feed interval
 let actIdx = 0;
 setInterval(() => {
   const item = cfg.liveFeed[actIdx % cfg.liveFeed.length]; actIdx++;
-  const div = document.createElement('div');
-  div.className = 'activity-item';
-  div.style.opacity = '0'; div.style.transition = 'opacity 0.5s';
-  div.innerHTML = `<div class="activity-dot ${item.color}"></div>
-    <div class="activity-text">${item.text}</div>
-    <div class="activity-time">ahora</div>`;
-  feed.insertBefore(div, feed.firstChild);
-  requestAnimationFrame(() => { div.style.opacity = '1'; });
-  while (feed.children.length > 8) feed.removeChild(feed.lastChild);
+  addFeedItem(item.color, item.text, 'ahora');
 }, 8000);
 
 // LED strip
@@ -554,34 +478,30 @@ setInterval(() => {
 }, 1400);
 
 /* ══════════════════════════════════════════
-   WEBSOCKET + MICRO:BIT
+   WEBSOCKET
 ══════════════════════════════════════════ */
-let ws            = null;
-let pendingTrade  = null;
-let mbConnected   = false;
-let reconnectTimer = null;
+let ws           = null;
+let pendingTrade = null;
+let mbConnected  = false;
+
+// ── URL del bridge ──────────────────────────────────────
+// Cambia esta línea por la URL real de tu servicio en Render:
+window.WS_URL = 'wss://ta-bridge.onrender.com';
+// Para probar en local comenta la línea de arriba y descomenta esta:
+// window.WS_URL = 'ws://localhost:8765';
+
+function getBridgeURL() {
+  return window.WS_URL || 'wss://ta-bridge.onrender.com';
+}
 
 function mbLog(text) {
   const logEl = document.getElementById('mb-log');
-  const ts    = new Date().toLocaleTimeString('es-CO', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  const ts    = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   logEl.innerHTML = `<span style="color:var(--warm-faint)">[${ts}]</span> ${text}<br>` + logEl.innerHTML;
 }
 
 function toggleMbLog() {
   document.getElementById('mb-log').classList.toggle('open');
-}
-
-/* ── Detectar URL del bridge ──────────────────────────
-   Local:      ws://localhost:8765
-   Render:     wss://ta-bridge.onrender.com
-   Override:   window.WS_URL = 'wss://...'
-*/
-function getBridgeURL() {
-  if (window.WS_URL) return window.WS_URL;
-  const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-  if (isLocal) return 'ws://localhost:8765';
-  const host = location.hostname.replace('ta-frontend', 'ta-bridge');
-  return `wss://${host}`;
 }
 
 function setMbStatus(status) {
@@ -598,7 +518,7 @@ function setMbStatus(status) {
     btn.textContent   = 'Reconectar'; mbConnected = true;
   } else if (status === 'simulated') {
     label.textContent = 'Simulada';
-    banner.innerHTML  = `Bridge en <strong>modo simulado</strong> — sin micro:bit física. Recibirás trades automáticos cada ~30s. <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warm-yellow)">Sim ⚡</span>`;
+    banner.innerHTML  = `Bridge activo en <strong>modo simulado</strong> — sin micro:bit física. Recibirás trades automáticos cada ~30s. <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warm-yellow)">Sim ⚡</span>`;
     btn.textContent   = 'Reconectar'; mbConnected = true;
   } else if (status === 'connecting') {
     label.textContent = 'Conectando…';
@@ -606,11 +526,8 @@ function setMbStatus(status) {
     btn.textContent   = 'Cancelar'; mbConnected = false;
   } else {
     label.textContent = 'Desconectada';
-    const isLocal = getBridgeURL().includes('localhost');
-    banner.innerHTML  = isLocal
-      ? `Inicia el bridge: <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warm-amber2)">python bridge.py</span>`
-      : `Bridge offline en Render. URL: <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warm-amber2)">${getBridgeURL()}</span>`;
-    btn.textContent = 'Conectar'; mbConnected = false;
+    banner.innerHTML  = `Bridge offline. Verifica el servicio en Render o corre <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warm-amber2)">python bridge.py</span> localmente.`;
+    btn.textContent   = 'Reintentar'; mbConnected = false;
   }
 }
 
@@ -619,162 +536,107 @@ function connectWS() {
   const url = getBridgeURL();
   setMbStatus('connecting');
   mbLog(`Conectando a ${url}…`);
-  try {
-    ws = new WebSocket(url);
-  } catch(e) {
-    setMbStatus('disconnected');
-    mbLog(`Error: ${e.message}`);
-    return;
-  }
+  try { ws = new WebSocket(url); }
+  catch(e) { setMbStatus('disconnected'); mbLog(`Error: ${e.message}`); return; }
 
   ws.onopen = () => {
-    mbLog('WebSocket conectado al bridge.');
-    // Identificarse
+    mbLog('Bridge conectado.');
     ws.send(JSON.stringify({ cmd: 'identify', user: storedUser }));
     addFeedItem('amber', 'Bridge WebSocket conectado');
   };
 
   ws.onmessage = (evt) => {
-    let msg;
-    try { msg = JSON.parse(evt.data); } catch { return; }
+    let msg; try { msg = JSON.parse(evt.data); } catch { return; }
     const src = msg.source || '';
 
-    // Estado de la micro:bit
     if (msg.event === 'status') {
       const st = msg.simulate ? 'simulated' : (msg.microbit === 'connected' ? 'connected' : 'disconnected');
-      setMbStatus(st, msg.simulate);
+      setMbStatus(st);
       mbLog(`micro:bit: ${msg.microbit}${msg.simulate ? ' (simulado)' : ''}`);
       return;
     }
-
-    // micro:bit conectada/desconectada
-    if (src === 'bridge' && msg.event === 'microbit_status') {
-      setMbStatus(msg.status);
-      mbLog(`micro:bit ${msg.status}`);
-      return;
-    }
-
-    if (src === 'microbit') {
-      handleMicrobitEvent(msg);
-    } else if (src === 'web') {
-      handleWebBroadcast(msg);
-    }
+    if (src === 'microbit') handleMicrobitEvent(msg);
+    else if (src === 'web') addFeedItem('amber', `Broadcast de ${msg.from}`);
   };
 
-  ws.onerror = () => {
-    mbLog('Error de WebSocket. ¿Está corriendo bridge.py?');
-  };
+  ws.onerror = () => { mbLog('Error de conexión.'); };
 
   ws.onclose = () => {
     setMbStatus('disconnected');
-    mbLog('WebSocket desconectado.');
-    addFeedItem('yellow', 'Bridge desconectado — micro:bit offline');
+    mbLog('Desconectado. Reintentando en 10s…');
+    addFeedItem('yellow', 'Bridge desconectado');
     ws = null;
-    // Auto-reconectar cada 10s
-    reconnectTimer = setTimeout(connectWS, 10000);
+    setTimeout(connectWS, 10000);
   };
 }
 
 function handleMicrobitEvent(msg) {
   const ev = msg.event || '';
-  mbLog(`Evento: ${ev}`);
+  mbLog(`Evento: ${ev}${msg._sim ? ' [sim]' : ''}`);
 
-  // Trade recibido por radio
   if (ev === 'trade_received') {
     pendingTrade = { id: msg.id, from: msg.from, offer: msg.offer, want: msg.want };
-    showTradeToast(msg);
+    document.getElementById('toast-body').innerHTML =
+      `<strong>${msg.from}</strong> ofrece:<br><strong>${msg.offer}</strong> a cambio de <strong>${msg.want}</strong>`;
+    document.getElementById('trade-toast').classList.add('show');
     addFeedItem('amber', `Trade recibido de ${msg.from}: "${msg.offer}" por "${msg.want}"`);
   }
-
-  // Respuesta a trade enviado
   else if (ev === 'trade_response') {
-    const result = msg.accepted ? 'ACEPTADO ✓' : 'RECHAZADO ✗';
-    addFeedItem(msg.accepted ? 'green' : 'red',
-      `Trade #${msg.id} ${result} por ${msg.from}`);
-    hideTradeToast();
-    // Re-habilitar botón
+    const ok = msg.accepted;
+    addFeedItem(ok ? 'green' : 'red', `Trade #${msg.id} ${ok ? 'ACEPTADO ✓' : 'RECHAZADO ✗'} por ${msg.from}`);
+    document.getElementById('trade-toast').classList.remove('show');
     const btn = document.getElementById(`btn-trade-${msg.id}`);
     if (btn) { btn.disabled = false; btn.textContent = 'Enviar ↗'; }
   }
-
-  // Confirmación local (botón físico)
   else if (ev === 'trade_confirmed_local') {
-    const result = msg.accepted ? 'aceptaste' : 'rechazaste';
-    addFeedItem(msg.accepted ? 'green' : 'red', `Trade #${msg.id}: ${result} desde micro:bit`);
-    hideTradeToast();
+    addFeedItem(msg.accepted ? 'green' : 'red',
+      `Trade #${msg.id}: ${msg.accepted ? 'aceptaste' : 'rechazaste'} desde micro:bit`);
+    document.getElementById('trade-toast').classList.remove('show');
     pendingTrade = null;
   }
-
-  // Trade enviado por radio confirmado
   else if (ev === 'radio_sent') {
     addFeedItem('green', `Trade #${msg.id} enviado por radio ↗`);
   }
 }
 
-function handleWebBroadcast(msg) {
-  addFeedItem('amber', `Broadcast de ${msg.from}: ${JSON.stringify(msg.payload)}`);
-}
-
-/* ── Enviar trade por radio (Trader) ── */
 function sendTradeByRadio(id, offer, want) {
   if (!ws || ws.readyState !== WebSocket.OPEN) {
-    mbLog('No conectado al bridge. Conecta primero.');
-    addFeedItem('yellow', 'micro:bit no conectada — trade no enviado');
-    return;
+    addFeedItem('yellow', 'Bridge no conectado — trade no enviado'); return;
   }
   const btn = document.getElementById(`btn-${id}`);
   if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
-  ws.send(JSON.stringify({
-    cmd: 'send_trade', id, from: storedUser, offer, want
-  }));
-  mbLog(`Enviando trade por radio: "${offer}" por "${want}"`);
+  ws.send(JSON.stringify({ cmd: 'send_trade', id, from: storedUser, offer, want }));
+  mbLog(`Enviando trade: "${offer}" por "${want}"`);
 }
 
-/* ── Proponer trade (Survivor) ── */
 function proposeTradeByRadio(id, offer, want) {
   sendTradeByRadio(id, offer, want);
 }
 
-/* ── Toast de trade entrante ── */
-function showTradeToast(msg) {
-  const body = document.getElementById('toast-body');
-  body.innerHTML = `<strong>${msg.from}</strong> ofrece:<br>
-    <strong>${msg.offer}</strong> a cambio de <strong>${msg.want}</strong>`;
-  document.getElementById('trade-toast').classList.add('show');
-}
-
-function hideTradeToast() {
-  document.getElementById('trade-toast').classList.remove('show');
-}
-
 function respondTrade(accepted) {
   if (!pendingTrade) return;
-  hideTradeToast();
+  document.getElementById('trade-toast').classList.remove('show');
   if (ws && ws.readyState === WebSocket.OPEN) {
-    ws.send(JSON.stringify({
-      cmd: 'respond_trade', id: pendingTrade.id, accepted
-    }));
-    mbLog(`Respuesta enviada: ${accepted ? 'ACEPTADO' : 'RECHAZADO'}`);
+    ws.send(JSON.stringify({ cmd: 'respond_trade', id: pendingTrade.id, accepted }));
   }
   addFeedItem(accepted ? 'green' : 'red',
     `Trade #${pendingTrade.id} ${accepted ? 'aceptado' : 'rechazado'} desde el web`);
   pendingTrade = null;
 }
 
-/* ── Feed helper ── */
-function addFeedItem(color, text) {
+function addFeedItem(color, text, time) {
+  time = time || 'ahora';
   const div = document.createElement('div');
   div.className = 'activity-item';
   div.style.opacity = '0'; div.style.transition = 'opacity 0.4s';
   div.innerHTML = `<div class="activity-dot ${color}"></div>
     <div class="activity-text">${text}</div>
-    <div class="activity-time">ahora</div>`;
+    <div class="activity-time">${time}</div>`;
   feed.insertBefore(div, feed.firstChild);
   requestAnimationFrame(() => { div.style.opacity = '1'; });
   while (feed.children.length > 8) feed.removeChild(feed.lastChild);
 }
 
-/* ── Logout ── */
 function logout() {
   if (ws) ws.close();
   sessionStorage.removeItem('ta_user');
@@ -782,7 +644,7 @@ function logout() {
   window.location.href = 'login.html';
 }
 
-/* ── Auto-intentar conexión al cargar ── */
+// Conectar automáticamente al cargar
 setTimeout(connectWS, 1200);
 </script>
 </body>
