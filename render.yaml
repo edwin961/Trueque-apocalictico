@@ -1,0 +1,37 @@
+# ═══════════════════════════════════════════════════════
+#  Trueque Apocalíptico — Render Deploy Config
+#
+#  Estructura de archivos esperada en tu repo:
+#    /
+#    ├── bridge.py
+#    ├── requirements.txt
+#    ├── render.yaml
+#    └── static/
+#        ├── login.html
+#        ├── home.html
+#        └── microbit_main.py
+# ═══════════════════════════════════════════════════════
+
+services:
+
+  # ── 1. WebSocket Bridge (Python) ──────────────────────
+  - type: web
+    name: ta-bridge
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bridge.py
+    plan: free
+    envVars:
+      - key: PORT
+        generateValue: false   # Render lo inyecta solo
+
+  # ── 2. Static Site (HTML/CSS/JS) ──────────────────────
+  - type: web
+    name: ta-frontend
+    runtime: static
+    staticPublishPath: ./static
+    plan: free
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache

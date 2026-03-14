@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trueque Apocalíptico | Acceso al Sistema</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --warm-bg:      #f5ede0;
+    --warm-surface: #fdf6ec;
+    --warm-card:    #fffaf3;
+    --warm-border:  #e8d5b7;
+    --warm-border2: #d4b896;
+    --warm-amber:   #c8813a;
+    --warm-amber2:  #a8621e;
+    --warm-terra:   #b85c38;
+    --warm-sepia:   #5c3d1e;
+    --warm-muted:   #9a7a5a;
+    --warm-faint:   #d4bfa0;
+  }
+  body {
+    background-color: var(--warm-bg);
+    color: var(--warm-sepia);
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+  }
+  .warm-card {
+    background: var(--warm-card);
+    border: 1px solid var(--warm-border);
+    border-radius: 32px;
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.85) inset,
+      0 12px 40px -10px rgba(120,70,20,0.14);
+  }
+  .micro-input {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--warm-border2) !important;
+    color: var(--warm-sepia) !important;
+    font-family: 'JetBrains Mono', monospace;
+    transition: border-color 0.2s ease;
+  }
+  .micro-input:focus {
+    border-bottom-color: var(--warm-amber) !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  .micro-input::placeholder { color: var(--warm-faint); }
+  .micro-input.error { border-bottom-color: var(--warm-terra) !important; }
+  .warm-btn {
+    background: var(--warm-sepia);
+    color: var(--warm-surface);
+    border-radius: 999px;
+    transition: all 0.2s;
+  }
+  .warm-btn:hover { background: var(--warm-amber2); }
+  .micro-btn-hardware {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--warm-border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    color: var(--warm-muted);
+    background: var(--warm-surface);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .micro-btn-hardware:hover {
+    background: var(--warm-bg);
+    color: var(--warm-sepia);
+    border-color: var(--warm-amber);
+  }
+  .led-matrix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .led-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background-color: var(--warm-border);
+    transition: background-color 0.4s ease;
+  }
+  .led-dot.active { background-color: var(--warm-amber); }
+  .led-dot.hot    { background-color: var(--warm-terra); }
+  .pin-strip {
+    height: 40px; width: 2px;
+    background: linear-gradient(to bottom, var(--warm-border), var(--warm-bg));
+    margin: 0 8px;
+  }
+  .pin-strip.large {
+    width: 28px; height: 40px;
+    background: var(--warm-surface);
+    border: 1px solid var(--warm-border);
+    border-radius: 4px;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 6px;
+    font-size: 8px; font-weight: bold;
+    color: var(--warm-faint);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .error-msg {
+    display: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--warm-terra);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+  .error-msg.visible { display: block; }
+  .btn-loading { pointer-events: none; }
+  .btn-loading .btn-text { opacity: 0; }
+  .btn-loading .btn-spinner { display: flex !important; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%     { transform: translateX(-6px); }
+    40%     { transform: translateX(6px); }
+    60%     { transform: translateX(-4px); }
+    80%     { transform: translateX(4px); }
+  }
+  .shake { animation: shake 0.4s ease; }
+  @keyframes successPulse {
+    0%   { background: var(--warm-sepia); }
+    50%  { background: #6b8f3d; }
+    100% { background: var(--warm-sepia); }
+  }
+  .success-flash { animation: successPulse 0.6s ease; }
+  /* Corner ember ornament */
+  .corner-ornament {
+    position: absolute;
+    top: 0; right: 0;
+    width: 100px; height: 100px;
+    overflow: hidden;
+    border-top-right-radius: 32px;
+    pointer-events: none;
+  }
+  /* Warm top accent line */
+  .accent-top {
+    position: absolute;
+    top: 0; left: 32px; right: 32px;
+    height: 2px;
+    background: linear-gradient(to right,
+      transparent, var(--warm-amber), var(--warm-terra), var(--warm-amber), transparent);
+    opacity: 0.55;
+  }
+  /* Ember floating dots animation */
+  @keyframes floatEmber {
+    0%   { transform: translateY(0) scale(1);   opacity: 0.7; }
+    50%  { transform: translateY(-8px) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-16px) scale(0.5); opacity: 0; }
+  }
+  .ember { animation: floatEmber 3s ease-in-out infinite; }
+  .ember:nth-child(2) { animation-delay: 0.8s; }
+  .ember:nth-child(3) { animation-delay: 1.6s; }
+</style>
+</head>
+<body class="h-screen flex items-center justify-center p-4">
+
+<!-- Language Switcher -->
+<nav class="absolute top-6 right-6 z-50">
+  <div class="flex items-center space-x-2 font-mono text-[10px] tracking-widest uppercase"
+       style="color: var(--warm-muted)">
+    <button id="lang-es" onclick="setLang('es')"
+            style="color: var(--warm-sepia); font-weight:700"
+            class="transition-opacity hover:opacity-70">ES</button>
+    <span style="color: var(--warm-faint)">|</span>
+    <button id="lang-en" onclick="setLang('en')"
+            class="transition-opacity hover:opacity-70">EN</button>
+  </div>
+</nav>
+
+<main class="w-full max-w-sm">
+
+  <section class="warm-card p-10 relative overflow-hidden">
+
+    <!-- Top accent stripe -->
+    <div class="accent-top"></div>
+
+    <!-- Corner ember ornament -->
+    <div class="corner-ornament">
+      <svg viewBox="0 0 100 100" width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background wash -->
+        <path d="M100 0 L100 100 L0 0 Z" fill="#fcefd8" opacity="0.6"/>
+        <!-- Warm rays -->
+        <line x1="100" y1="0" x2="55" y2="35" stroke="#d4a870" stroke-width="0.6" opacity="0.25"/>
+        <line x1="100" y1="0" x2="62" y2="48" stroke="#d4a870" stroke-width="0.6" opacity="0.18"/>
+        <line x1="100" y1="0" x2="74" y2="55" stroke="#d4a870" stroke-width="0.5" opacity="0.12"/>
+        <!-- Main flame -->
+        <path d="M75,15 Q80,6 85,12 Q89,4 94,16 Q90,10 86,18 Q82,11 78,19 Q75,15 75,15Z"
+              fill="#c8813a" opacity="0.75"/>
+        <path d="M81,22 Q84,15 88,19 Q91,13 94,23 Q90,19 87,24 Q83,22 81,22Z"
+              fill="#b85c38" opacity="0.65"/>
+        <!-- Ember dots (animated) -->
+        <circle class="ember" cx="66" cy="10" r="2"   fill="#e8963a" opacity="0.5"/>
+        <circle class="ember" cx="58" cy="20" r="1.5" fill="#c8813a" opacity="0.4"/>
+        <circle class="ember" cx="74" cy="26" r="1.2" fill="#b85c38" opacity="0.45"/>
+        <!-- Small accent circles -->
+        <circle cx="90" cy="32" r="1.5" fill="#c8813a" opacity="0.2"/>
+        <circle cx="82" cy="38" r="1"   fill="#d4a870" opacity="0.2"/>
+      </svg>
+    </div>
+
+    <!-- Bottom-left warm smudge decoration -->
+    <div style="position:absolute;bottom:0;left:0;width:80px;height:60px;overflow:hidden;border-bottom-left-radius:32px;pointer-events:none;">
+      <svg viewBox="0 0 80 60" width="80" height="60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 60 L0 20 Q10 40 40 50 Q60 55 80 60 Z"
+              fill="#fcefd8" opacity="0.5"/>
+        <circle cx="12" cy="48" r="3" fill="#e8d5b7" opacity="0.5"/>
+        <circle cx="28" cy="54" r="2" fill="#d4b896" opacity="0.35"/>
+      </svg>
+    </div>
+
+    <!-- Header -->
+    <div class="flex justify-between items-start mb-10">
+      <div class="space-y-1">
+        <h1 class="text-sm font-medium tracking-[0.25em] uppercase"
+            style="color: var(--warm-sepia)" data-i18n="title">Trueque Apocalíptico</h1>
+        <p class="text-[9px] font-mono uppercase tracking-[0.2em]"
+           style="color: var(--warm-muted)">Sistema v2.0</p>
+      </div>
+
+      <!-- LED Matrix warm heart -->
+      <div class="led-matrix mt-1" id="led-grid">
+        <div class="led-dot"></div>
+        <div class="led-dot active"></div>
+        <div class="led-dot"></div>
+        <div class="led-dot active"></div>
+        <div class="led-dot"></div>
+
+        <div class="led-dot active hot"></div>
+        <div class="led-dot active"></div>
+        <div class="led-dot active hot"></div>
+        <div class="led-dot active"></div>
+        <div class="led-dot active hot"></div>
+
+        <div class="led-dot active"></div>
+        <div class="led-dot active hot"></div>
+        <div class="led-dot active"></div>
+        <div class="led-dot active hot"></div>
+        <div class="led-dot active"></div>
+
+        <div class="led-dot"></div>
+        <div class="led-dot active"></div>
+        <div class="led-dot active hot"></div>
+        <div class="led-dot active"></div>
+        <div class="led-dot"></div>
+
+        <div class="led-dot"></div>
+        <div class="led-dot"></div>
+        <div class="led-dot active hot"></div>
+        <div class="led-dot"></div>
+        <div class="led-dot"></div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="login-form" class="space-y-6" novalidate>
+      <div>
+        <label class="block text-[10px] font-mono uppercase tracking-widest mb-2"
+               style="color: var(--warm-muted)" for="username" data-i18n="label-user">Usuario</label>
+        <input class="micro-input w-full px-0 py-2 rounded-none text-sm"
+               id="username" name="username" placeholder="identidad_usuario"
+               autocomplete="username" type="text"/>
+        <p class="error-msg" id="err-username" data-i18n="err-user">Campo requerido</p>
+      </div>
+      <div>
+        <label class="block text-[10px] font-mono uppercase tracking-widest mb-2"
+               style="color: var(--warm-muted)" for="project-id" data-i18n="label-id">ID del Proyecto</label>
+        <input class="micro-input w-full px-0 py-2 rounded-none text-sm"
+               id="project-id" name="project-id" placeholder="xxxx-xxxx"
+               autocomplete="current-password" type="password"/>
+        <p class="error-msg" id="err-projectid" data-i18n="err-id">Campo requerido</p>
+      </div>
+
+      <p class="error-msg text-center" id="err-global" data-i18n="err-global">Credenciales inválidas</p>
+
+      <div class="pt-4">
+        <button id="submit-btn"
+          class="warm-btn w-full text-xs font-semibold py-4 flex items-center justify-center space-x-2 active:scale-[0.98] relative"
+          type="submit">
+          <span class="btn-text uppercase tracking-[0.2em]" data-i18n="btn-submit">Inicializar</span>
+          <span class="btn-spinner hidden absolute">
+            <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24"
+                 style="color: var(--warm-surface)">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+            </svg>
+          </span>
+          <svg class="btn-arrow h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- Buttons A / B -->
+    <div class="flex justify-between items-center mt-10 pt-6"
+         style="border-top: 1px solid var(--warm-border)">
+      <div class="flex items-center gap-3">
+        <div class="micro-btn-hardware" id="btn-a">A</div>
+        <span class="text-[9px] font-mono uppercase tracking-widest"
+              style="color: var(--warm-faint)">Pin_I</span>
+      </div>
+      <div class="flex items-center gap-3 flex-row-reverse">
+        <div class="micro-btn-hardware" id="btn-b">B</div>
+        <span class="text-[9px] font-mono uppercase tracking-widest"
+              style="color: var(--warm-faint)">Pin_D</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Pins -->
+  <div class="mt-8 flex justify-center items-end">
+    <div class="pin-strip large">0</div>
+    <div class="pin-strip"></div>
+    <div class="pin-strip large">1</div>
+    <div class="pin-strip"></div>
+    <div class="pin-strip large">2</div>
+    <div class="pin-strip"></div>
+    <div class="pin-strip large" style="font-size:7px">3V</div>
+    <div class="pin-strip"></div>
+    <div class="pin-strip large" style="font-size:7px">GND</div>
+  </div>
+
+  <!-- Help text -->
+  <p class="text-center mt-8 text-[9px] font-mono uppercase tracking-[0.2em]"
+     style="color: var(--warm-faint)">
+    <span data-i18n="restricted">Acceso Restringido</span> —
+    <a class="font-semibold hover:underline"
+       style="color: var(--warm-muted)" href="#" data-i18n="contact">Contactar Admin</a>
+  </p>
+</main>
+
+<script>
+  const translations = {
+    es: {
+      title: 'Trueque Apocalíptico',
+      'label-user': 'Usuario', 'label-id': 'ID del Proyecto',
+      'err-user': 'Campo requerido', 'err-id': 'Campo requerido',
+      'err-global': 'Credenciales inválidas', 'btn-submit': 'Inicializar',
+      restricted: 'Acceso Restringido', contact: 'Contactar Admin',
+    },
+    en: {
+      title: 'Apocalyptic Barter',
+      'label-user': 'Username', 'label-id': 'Project ID',
+      'err-user': 'Required field', 'err-id': 'Required field',
+      'err-global': 'Invalid credentials', 'btn-submit': 'Initialize',
+      restricted: 'Restricted Access', contact: 'Contact Admin',
+    }
+  };
+  let currentLang = 'es';
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (translations[lang][k]) el.textContent = translations[lang][k];
+    });
+    const styles = {
+      active: 'color: var(--warm-sepia); font-weight:700',
+      inactive: 'color: var(--warm-muted); font-weight:400'
+    };
+    document.getElementById('lang-es').style.cssText = lang === 'es' ? styles.active : styles.inactive;
+    document.getElementById('lang-en').style.cssText = lang === 'en' ? styles.active : styles.inactive;
+  }
+
+  const VALID_USERS = { 'admin':'admin-0000', 'survivor':'post-0001', 'trader':'mkt-0002' };
+  const form       = document.getElementById('login-form');
+  const usernameEl = document.getElementById('username');
+  const projectEl  = document.getElementById('project-id');
+  const submitBtn  = document.getElementById('submit-btn');
+
+  function clearErrors() {
+    ['err-username','err-projectid','err-global'].forEach(id =>
+      document.getElementById(id).classList.remove('visible'));
+    usernameEl.classList.remove('error');
+    projectEl.classList.remove('error');
+  }
+  function showError(fId, eId) {
+    document.getElementById(fId).classList.add('error');
+    document.getElementById(eId).classList.add('visible');
+  }
+  function setLoading(s) {
+    submitBtn.classList.toggle('btn-loading', s);
+    submitBtn.querySelector('.btn-spinner').classList.toggle('hidden', !s);
+    submitBtn.querySelector('.btn-arrow').classList.toggle('hidden', s);
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    clearErrors();
+    const user = usernameEl.value.trim();
+    const pid  = projectEl.value.trim();
+    let ok = true;
+    if (!user) { showError('username', 'err-username'); ok = false; }
+    if (!pid)  { showError('project-id', 'err-projectid'); ok = false; }
+    if (!ok) { shakeCard(); return; }
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      if (VALID_USERS[user] === pid) {
+        submitBtn.classList.add('success-flash');
+        sessionStorage.setItem('ta_user', user);
+        sessionStorage.setItem('ta_lang', currentLang);
+        setTimeout(() => { window.location.href = 'home.html'; }, 700);
+      } else {
+        document.getElementById('err-global').classList.add('visible');
+        showError('username','err-username');
+        showError('project-id','err-projectid');
+        shakeCard();
+      }
+    }, 900);
+  });
+
+  function shakeCard() {
+    const card = document.querySelector('.warm-card');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    card.addEventListener('animationend', () => card.classList.remove('shake'), { once: true });
+  }
+
+  /* LED animation — warm colours */
+  const dots = document.querySelectorAll('.led-dot');
+  setInterval(() => {
+    const idx = Math.floor(Math.random() * dots.length);
+    const dot = dots[idx];
+    if (!dot.classList.contains('active') && !dot.classList.contains('hot')) {
+      const cls = Math.random() > 0.5 ? 'active' : 'hot';
+      dot.classList.add(cls);
+      setTimeout(() => dot.classList.remove(cls), 900);
+    }
+  }, 2500);
+
+  document.getElementById('btn-a').addEventListener('click', () => { usernameEl.focus(); });
+  document.getElementById('btn-b').addEventListener('click', () => { projectEl.focus(); });
+</script>
+</body>
+</html>
